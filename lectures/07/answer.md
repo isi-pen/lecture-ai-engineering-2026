@@ -4,20 +4,71 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
+- STEP 3 の plan の最後の行：Plan: 36 to add, 0 to change, 0 to destroy.
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
+ # aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
 
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`：E1PEHIT1JCZ35Y
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+2026-12-13T09:56:44.461000+00:00 2026/12/13/[$LATEST]1985025ecb8a443f9075deae4ae6c09d Using model: us.amazon.nova-lite-v1:0
+2026-12-13T09:56:45.519000+00:00 2026/12/13/[$LATEST]1985025ecb8a443f9075deae4ae6c09d Bedrock response: {"output": {"message": {"content": [{"text": "申し訳ありませんが、私はリアルタイムの情報にアクセスできないため、明日の天気予報を知ることはできません。天気予報は、お住まいの地域の気象庁や気象サービスウェブサイト、あるいはスマートフォンの天気アプリなどで確認することができます。これらのツールは、最新の気象データを提供し、明日の天気を詳しく知ることができますよ。良い一日を！"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 8, "outputTokens": 87, "totalTokens": 95, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-13T09:56:45.521000+00:00 2026/12/13/[$LATEST]1985025ecb8a443f9075deae4ae6c09d REPORT RequestId: 123dd19f-4cd3-4580-9bd7-a0cf0fb7c39a    Duration: 2858.82 ms    Billed Duration: 3265 ms        Memory Size: 128 MB     Max Memory Used: 90 MB  Init Duration: 405.35 ms
+2026-12-13T09:58:09.560000+00:00 2026/12/13/[$LATEST]1985025ecb8a443f9075deae4ae6c09d Using model: us.amazon.nova-lite-v1:0
+2026-12-13T09:58:11.599000+00:00 2026/12/13/[$LATEST]1985025ecb8a443f9075deae4ae6c09d Bedrock response: {"output": {"message": {"content": [{"text": "はい、Terraformはインフラストラクチャ・アズ・コード（IaC）ツールです。IaCは、インフラストラクチャの構成をコードとして記述し、ソフトウェア開発のプロセスと同様にバージョン管理や変更管理を行うアプローチです。Terraformは、このアプローチに基づいて開発され、インフラストラクチャの自動化、変更管理、リソースのプロビジョニングを効率的に行うことができます。\n\nTerraformは、インフラストラクチャ構成を記述するためのドメイン固有の言語（HCL: HashiCorp Configuration Language）を使用します。ユーザーはこの言語を使用して、必要なインフラストラクチャリソース（例：仮想マシン、ネットワーク、ストレージなど）を明示的に定義します。この定義は、Terraformがそれを実行可能なインフラストラクチャに変換し、クラウドプロバイダーやオンプレミスのシステムに適用します。\n\nTerraformの主な特徴としては以下のようなものがあります：\n\n1. **自動化**: インフラストラクチャの自動化により、手動での操作を減らし、エラーを最小限に抑えます。\n2. **一貫性**: コードとして管理することで、環境間の一貫性が保たれ、再現可能なインフラストラクチャが構築できます。\n3. **バージョン管理**: インフラストラクチャの定義をバージョン管理システム（例：Git）で管理できるため、変更の追跡やロールバックが容易です。\n4. **再利用性**: モジュールを使用して、共通のインフラストラクチャ構成を再利用できます。\n5. **プラットフォームの多様性**: 多数のクラウドプロバイダーやオンプレミスソリューションをサポートしています。\n\nTerraformはDevOpsやクラウドネイティブな開発環境で広く採用されており、IaCを実践する上で重要なツールの一つとなっています。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 107, "outputTokens": 423, "totalTokens": 530, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-13T09:58:11.621000+00:00 2026/12/13/[$LATEST]1985025ecb8a443f9075deae4ae6c09d REPORT RequestId: 9ffa087b-a5dd-48cb-a948-697374c1571a    Duration: 2078.14 ms    Billed Duration: 2079 ms        Memory Size: 128 MB     Max Memory Used: 90 MB
 ```
 
 - 気づき・疑問：
