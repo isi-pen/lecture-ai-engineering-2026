@@ -78,10 +78,34 @@
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
 - どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
-- やったこと：
+- やったこと：ログインして2件質問、ログインなしのAPI呼出し後にLambdaログを確認。
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
-- AI ツールを使った箇所と、自分で確かめた範囲：
-- 気づき・疑問：
+動作
+画面から送った質問は次のとおり。モデルはどちらも us.amazon.nova-lite-v1:0。
+- 2026-12-13T09:56:44Z：入力8、出力87、合計95トークン。Duration 2858.82ms、Billed Duration 3265ms、Init Duration 405.35ms。最大メモリ90MB。
+- 2026-12-13T09:58:09Z。入力107、出力423、合計530トークン。Duration 2078.14ms、Billed Duration 2079ms。Init Durationはなし。最大メモリ90MB。
+ログインせずにPOSTしたcurlは"HTTP/2 401"。
+公開範囲
+画面の URL を知っていればページは開ける。サインインできるのは terraform.tfvars の allowed_emails に書いたアドレスだけで、画面に Create Account はない。ログインしない API 呼び出しは API Gateway が 401 を返し、Lambda は動かない。画面の URL は公開しない。
+
+構成
+planと動作確認で、次の対応を確かめた。
+- 画面の配信：aws_cloudfront_distribution.website
+- ログイン：aws_cognito_user_pool.chatbot と aws_cognito_user.allowed[0]
+- API の処理：aws_lambda_function.chat（simplechat-chat、python3.14、timeout 30 秒、メモリ 128 MB）
+- 回答の生成：環境変数 MODEL_ID の us.amazon.nova-lite-v1:0。権限は bedrock:InvokeModel と bedrock:InvokeModelWithResponseStream
+- ログ：CloudWatch Logs の /aws/lambda/simplechat-chat
+
+月額試算
+前提は、利用者 100人 × 1日10回 × 20日 = 20,000回。1回あたりのトークン数は、会話が続いた2件目（入力107、出力423）を使う。
+- 入力：20,000 × 107 = 2,140,000トークン。2,140 × 0.00006 = 0.1284ドル
+- 出力：20,000 × 423 = 8,460,000トークン。8,460 × 0.00024 = 2.0304ドル
+- 推論の月額：2.1588ドル（約2.16ドル）
+この金額は無料利用枠を引く前の推論費用のみ。1件目（入力8、出力87）で同じ回数を計算すると約 0.43ドルになり、会話が続くと入力トークンが増えて費用も増える。Lambda、API Gateway、CloudFront、S3、CloudWatch Logs の料金は含めていない。
+
+- AI ツールを使った箇所と、自分で確かめた範囲：宿題文面の一部、月額の計算にAIツールを使った。AWSへのログイン、terraform planとapply、画面へのサインイン、質問、curlのHTTP/2 401、Lambda のログは自分で実行して表示を確認した。
+- 気づき・疑問：1件目だけInit Durationがあり、Billed DurationがDurationより長かった。2件目は実行環境が残っていて、Init Durationがなかった。ログインなしの401はLambdaまで進まないため、ログの有無で認証の前に拒否されたことが分かる。
+
 
 ### 実装 の記録
 
