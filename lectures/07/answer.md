@@ -77,7 +77,7 @@
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
+- どこまで進んだか： 実装
 - やったこと：ログインして2件質問、ログインなしのAPI呼出し後にLambdaログを確認。
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
 動作
@@ -111,10 +111,11 @@ planと動作確認で、次の対応を確かめた。
 
 <!-- 実装まで進んだら書きます。 -->
 
-- 変更したところと理由：
-- plan の差分（最後の行と、変わるリソース）：
-- 変更の前後の結果（同じ質問での違い）：
-- 戻し方と、戻した結果：
+- 変更したところと理由：terraform.tfvarsのmodel_idをus.amazon.nova-lite-v1:0からus.amazon.nova-micro-v1:0に変えた。Lambdaの環境変数だけが変わった。
+- plan の差分（最後の行と、変わるリソース）：MODEL_IDがus.amazon.nova-lite-v1:0からus.amazon.nova-micro-v1:0に変わった。Plan: 0 to add, 1 to change, 0 to destroy. Apply complete! Resources: 0 added, 1 changed, 0 destroyed.と表示された。
+- 変更の前後の結果（同じ質問での違い）：Using model は us.amazon.nova-micro-v1:0 になった。天気予報の末尾は「良い一日を！」から「良い一日をお過ごしください！」。Terraform の説明は「インフラストラクチャ構成を記述するための」から「この目的のために開発された」。
+- 戻し方と、戻した結果：terraform.tfvarsのmodel_idをus.amazon.nova-lite-v1:0に戻し、Using modelがus.amazon.nova-lite-v1:0となった。
+
 
 ### 発展1 の記録
 
